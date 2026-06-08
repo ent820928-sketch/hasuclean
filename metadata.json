@@ -1,0 +1,6 @@
+{
+  "name": "하수클린24",
+  "description": "변기막힘, 싱크대막힘, 수전교체 등 속 시원한 배관 해결사 하수클린24의 간편 견적 예약 및 24시간 상담 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

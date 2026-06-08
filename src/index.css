@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;700;900&family=Nanum+Gothic+Coding:wght@700&display=swap');
+
+@theme {
+  --font-sans: "Nunito", "Jua", "system-ui", sans-serif;
+  --font-jua: "Jua", "sans-serif";
+  --font-mono: "Nanum Gothic Coding", monospace;
+}
+
+body {
+  font-family: var(--font-jua), var(--font-sans);
+  background-color: #f0f9ff;
+  overflow-x: hidden;
+}
+
+/* Custom keyframe animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes bubbleUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Helper utility styles */
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-wiggle-hover:hover {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  background-color: rgba(14, 165, 233, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: bubbleUp 10s infinite linear;
+}
+
+.active-touch-scale:active {
+  transform: scale(0.95);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e0f2fe;
+}
+::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 9999px;
+}
