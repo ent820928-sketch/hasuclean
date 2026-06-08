@@ -23,6 +23,37 @@ export default function App() {
   const [modalTitle, setModalTitle] = useState('');
   const [modalContent, setModalContent] = useState('');
 
+  // Admin Mode States
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminPasswordOpen, setAdminPasswordOpen] = useState(false);
+  const [adminPasswordInput, setAdminPasswordInput] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+
+  const handleAdminClick = () => {
+    if (isAdmin) {
+      setIsAdmin(false);
+      setModalTitle('로그아웃 완료 👋');
+      setModalContent('<p class="font-bold text-slate-600 text-center py-2">관리자 모드가 안전하게 해제되었습니다.</p>');
+      setModalOpen(true);
+    } else {
+      setAdminPasswordOpen(true);
+    }
+  };
+
+  const handleUpdateStatus = (id: string, newStatus: Appointment['status']) => {
+    const updated = appointments.map((app) => 
+      app.id === id ? { ...app, status: newStatus } : app
+    );
+    saveAppointments(updated);
+  };
+
+  const handleUpdateMemo = (id: string, newMemo: string) => {
+    const updated = appointments.map((app) => 
+      app.id === id ? { ...app, memo: newMemo } : app
+    );
+    saveAppointments(updated);
+  };
+
   // 1. Initial Load of appointments from client-side localStorage
   useEffect(() => {
     try {
@@ -114,7 +145,7 @@ export default function App() {
         <BubbleBackground />
         
         {/* Navigation Header */}
-        <Header />
+        <Header isAdmin={isAdmin} onAdminClick={handleAdminClick} />
 
         {/* Hero Banner Section */}
         <Hero onEstimateClick={handleScrollToEstimateForm} />
@@ -144,6 +175,9 @@ export default function App() {
         appointments={appointments}
         onDelete={handleDeleteAppointment}
         onRefresh={() => {}}
+        isAdmin={isAdmin}
+        onUpdateStatus={handleUpdateStatus}
+        onUpdateMemo={handleUpdateMemo}
       />
 
       {/* Brand footer and smart responsive quickbars */}
@@ -156,6 +190,72 @@ export default function App() {
         title={modalTitle}
         content={modalContent}
       />
+
+      {/* Admin Password Gate Modal */}
+      {adminPasswordOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="bg-white rounded-[2rem] border-8 border-rose-100 p-8 max-w-sm w-full text-center shadow-2xl relative">
+            <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+              🗝️
+            </div>
+            
+            <h4 className="text-xl font-black text-slate-800 mb-1">관제 시스템 로그인</h4>
+            <p className="text-xs text-slate-400 font-bold mb-4">하수클린24 본사 전용 비밀번호 인증</p>
+
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              if (adminPasswordInput === '1515') {
+                setIsAdmin(true);
+                setAdminPasswordOpen(false);
+                setAdminPasswordInput('');
+                setPasswordError('');
+                
+                setModalTitle('인증 완료! ⚙️');
+                setModalContent('<p class="font-black text-slate-700 text-center py-2">하수클린24 실시간 관제 시스템에 관리자 권한으로 로그인되었습니다.</p>');
+                setModalOpen(true);
+              } else {
+                setPasswordError('비밀번호가 올바르지 않습니다. 다시 입력해주세요.');
+              }
+            }}>
+              <input
+                type="password"
+                placeholder="비밀번호 4자리"
+                value={adminPasswordInput}
+                onChange={(e) => {
+                  setAdminPasswordInput(e.target.value);
+                  setPasswordError('');
+                }}
+                className="w-full text-center bg-slate-50 border-4 border-slate-100 focus:border-rose-400 focus:bg-white outline-none rounded-xl px-4 py-3 font-bold mb-2 tracking-widest text-lg text-slate-800"
+                autoFocus
+              />
+              
+              {passwordError && (
+                <p className="text-[11px] text-red-500 font-black mb-3">{passwordError}</p>
+              )}
+
+              <div className="flex gap-2 font-bold text-sm">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAdminPasswordOpen(false);
+                    setAdminPasswordInput('');
+                    setPasswordError('');
+                  }}
+                  className="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-800 py-3 rounded-xl font-extrabold text-xs cursor-pointer"
+                >
+                  취소
+                </button>
+                <button
+                  type="submit"
+                  className="w-2/3 bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-xl font-black text-xs shadow-md shadow-rose-200 cursor-pointer"
+                >
+                  권한 승인
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

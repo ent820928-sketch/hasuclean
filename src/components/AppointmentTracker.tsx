@@ -6,9 +6,19 @@ interface AppointmentTrackerProps {
   appointments: Appointment[];
   onDelete: (id: string) => void;
   onRefresh: () => void;
+  isAdmin: boolean;
+  onUpdateStatus?: (id: string, newStatus: Appointment['status']) => void;
+  onUpdateMemo?: (id: string, newMemo: string) => void;
 }
 
-export default function AppointmentTracker({ appointments, onDelete, onRefresh }: AppointmentTrackerProps) {
+export default function AppointmentTracker({ 
+  appointments, 
+  onDelete, 
+  onRefresh,
+  isAdmin,
+  onUpdateStatus,
+  onUpdateMemo
+}: AppointmentTrackerProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredAppointments, setFilteredAppointments] = useState<Appointment[]>([]);
   const [searching, setSearching] = useState(false);
@@ -261,19 +271,92 @@ export default function AppointmentTracker({ appointments, onDelete, onRefresh }
                       </div>
                     </div>
 
+                    {app.memo && (
+                      <div className="bg-amber-50 border border-amber-200 p-3 rounded-2xl text-xs text-amber-900 font-semibold mb-4 leading-relaxed">
+                        📢 <strong>하수클린24 관제실 코멘트:</strong> {app.memo}
+                      </div>
+                    )}
+
                     {/* Help Tips */}
                     <div className="bg-sky-50/50 border border-sky-100 p-3 rounded-2xl text-xs text-sky-800 font-extrabold mb-4">
                       💡 <strong>하수클린24 안심케어:</strong> 출동 담당자가 배정되면 고객님께 바로 전화 통화 연락이 연결됩니다. 미해결 시 무비용 원칙입니다!
                     </div>
 
+                    {/* Admin Tools Area */}
+                    {isAdmin && (
+                      <div className="mb-4 p-4 bg-rose-50 border-4 border-rose-100 rounded-2xl shadow-inner text-xs">
+                        <p className="text-sm font-black text-rose-800 mb-2 flex items-center gap-1">
+                          ⚙️ 실시간 예약 관리 콘솔
+                        </p>
+                        
+                        {/* Status Change Buttons */}
+                        <div className="mb-3">
+                          <p className="font-extrabold text-slate-700 mb-1.5">진행 현황 변경하기:</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {(['pending', 'confirmed', 'dispatched', 'resolved'] as const).map((st) => (
+                              <button
+                                type="button"
+                                key={st}
+                                onClick={() => onUpdateStatus?.(app.id, st)}
+                                className={`px-2.5 py-1.5 rounded-xl font-bold border transition-all cursor-pointer ${
+                                  app.status === st 
+                                    ? 'bg-rose-500 text-white border-rose-600 shadow-md' 
+                                    : 'bg-white text-slate-700 hover:bg-rose-100 border-slate-200'
+                                }`}
+                              >
+                                {st === 'pending' && '⏱️ 접수대기'}
+                                {st === 'confirmed' && '📅 예약확정'}
+                                {st === 'dispatched' && '🚚 기사출동'}
+                                {st === 'resolved' && '✅ 해결완료!'}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Memo Editor */}
+                        <div>
+                          <p className="font-extrabold text-slate-700 mb-1.5">관제실 메모 / 추가 견적 특이사항:</p>
+                          <div className="flex gap-1.5">
+                            <input
+                              type="text"
+                              id={`memo-input-${app.id}`}
+                              placeholder="예: 망원동 현장 1시 방문 예정, 수전 자재 확인완료."
+                              defaultValue={app.memo || ''}
+                              className="bg-white text-xs px-3 py-2 rounded-xl border border-rose-200 focus:border-rose-450 outline-none flex-grow font-semibold text-slate-800 shadow-sm"
+                            />
+                            <button 
+                              type="button"
+                              onClick={() => {
+                                const el = document.getElementById(`memo-input-${app.id}`) as HTMLInputElement;
+                                if (el) {
+                                  onUpdateMemo?.(app.id, el.value);
+                                  alert('현장 메모가 반영되어 실시간 기사 전송 완료되었습니다! 📝');
+                                }
+                              }}
+                              className="bg-rose-500 hover:bg-rose-600 text-white font-black px-3 rounded-xl transition-all shadow-sm shrink-0 cursor-pointer"
+                            >
+                              메모 입력
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Delete Reservation */}
-                    <div className="flex justify-end pt-2 border-t border-slate-100">
+                    <div className="flex justify-between items-center pt-2 border-t border-slate-100 font-bold">
+                      {isAdmin ? (
+                        <span className="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-md">
+                          [관리번호 {app.id}]
+                        </span>
+                      ) : (
+                        <div />
+                      )}
                       <button
                         onClick={() => onDelete(app.id)}
-                        className="text-red-500 hover:text-red-600 hover:bg-red-50 text-xs font-black px-3 py-1.5 rounded-xl transition-all flex items-center gap-1 focus:outline-none"
+                        className="text-red-500 hover:text-red-600 hover:bg-red-50 text-xs font-black px-3 py-1.5 rounded-xl transition-all flex items-center gap-1 focus:outline-none cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        예약 취소 신청
+                        {isAdmin ? '예약 강제 삭제 (즉시파기)' : '예약 취소 신청'}
                       </button>
                     </div>
                   </div>

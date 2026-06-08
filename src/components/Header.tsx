@@ -1,7 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Phone, CheckCircle, Menu, X } from 'lucide-react';
 
-export default function Header() {
+interface HeaderProps {
+  isAdmin: boolean;
+  onAdminClick: () => void;
+}
+
+export default function Header({ isAdmin, onAdminClick }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -87,6 +92,16 @@ export default function Header() {
           >
             예약 조회 🔍
           </button>
+          <button 
+            onClick={onAdminClick}
+            className={`text-xs px-2.5 py-1 rounded-full border transition-all cursor-pointer font-extrabold ${
+              isAdmin 
+                ? 'bg-rose-500 text-white border-rose-600 shadow-sm animate-pulse-gentle' 
+                : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-250'
+            }`}
+          >
+            {isAdmin ? '⚙️ 관리자 ON' : '⚙️ 관리자'}
+          </button>
         </nav>
 
         {/* Contact Hotline Button */}
@@ -144,6 +159,22 @@ export default function Header() {
           >
             <span>실시간 내 예약 조회</span>
             <span className="text-xs bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">조회</span>
+          </button>
+          <button 
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onAdminClick();
+            }}
+            className={`py-2 px-3 rounded-xl text-left flex justify-between items-center font-extrabold text-sm ${
+              isAdmin 
+                ? 'bg-rose-50 text-rose-700 border border-rose-200' 
+                : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-250'
+            }`}
+          >
+            <span>⚙️ {isAdmin ? '관리자 모드 활성화 중' : '관리자 로그인 (1515)'}</span>
+            <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${isAdmin ? 'bg-rose-500 text-white' : 'bg-slate-300 text-slate-800'}`}>
+              {isAdmin ? 'ON' : 'GO'}
+            </span>
           </button>
         </div>
       )}
