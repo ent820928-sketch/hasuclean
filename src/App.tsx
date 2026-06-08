@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Phone } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import KeyFeatures from './components/KeyFeatures';
@@ -154,6 +155,33 @@ export default function App() {
         <KeyFeatures />
       </div>
 
+      {/* 24h Heavy-duty Call Banner 1 */}
+      <section className="bg-amber-400 py-6 sm:py-8 border-y-4 border-slate-900 text-slate-950 relative z-15">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-center md:text-left">
+          <div className="shrink-0">
+            <span className="bg-slate-950 text-amber-300 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">
+              🚨 24시 긴급 하수구 해결 출동센터
+            </span>
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-tight text-slate-950">
+              하수구 막힘 · 변기 뜷음 · 고압세척 즉시 해결!
+            </h3>
+            <p className="text-xs sm:text-sm font-extrabold text-slate-800 mt-1 whitespace-nowrap">
+              서울, 경기, 인천 전지역 베테랑 기사 상시 대기. 미해결 시 비용 0원!
+            </p>
+          </div>
+          <a 
+            href="tel:010-9540-9545"
+            className="active-touch-scale bg-slate-950 hover:bg-slate-900 text-white rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 flex items-center justify-center gap-3 shadow-xl shrink-0"
+          >
+            <Phone className="w-6 h-6 text-amber-400 animate-bounce shrink-0" fill="currentColor" />
+            <div className="text-left select-text">
+              <span className="block text-[10px] text-amber-400 font-extrabold leading-none mb-0.5">상담전화 바로걸기</span>
+              <span className="block font-mono text-xl sm:text-2xl font-black text-white tracking-wider leading-none">010-9540-9545</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
       {/* Services Cards lists */}
       <ServicesSection onSelectService={handleSelectServiceFromCard} />
 
@@ -169,6 +197,33 @@ export default function App() {
 
       {/* Operational flowchart timeline */}
       <ProcessSection />
+
+      {/* 24h Heavy-duty Call Banner 2 */}
+      <section className="bg-gradient-to-r from-sky-500 to-sky-600 py-6 sm:py-8 border-y-4 border-sky-400 text-white relative z-15">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-center md:text-left">
+          <div className="shrink-0">
+            <span className="bg-white text-sky-600 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">
+              📅 무비용 방문 견적안내
+            </span>
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-tight text-white whitespace-nowrap">
+              부담 없이 무료로 방문 견적 받아보세요!
+            </h3>
+            <p className="text-xs sm:text-sm font-extrabold text-sky-100 mt-1 whitespace-nowrap">
+              상담원과 통화 후 현장 주소만 알려주시면 가장 가까운 엔지니어가 번개처럼 달려갑니다.
+            </p>
+          </div>
+          <a 
+            href="tel:010-9540-9545"
+            className="active-touch-scale bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-3xl px-6 sm:px-8 py-3.5 sm:py-4 flex items-center justify-center gap-3 shadow-xl shrink-0"
+          >
+            <Phone className="w-6 h-6 text-slate-950 animate-bounce shrink-0" fill="currentColor" />
+            <div className="text-left select-text">
+              <span className="block text-[10px] text-slate-800 font-extrabold leading-none mb-0.5">24시 예약센터</span>
+              <span className="block font-mono text-xl sm:text-2xl font-black text-slate-950 tracking-wider leading-none">010-9540-9545</span>
+            </div>
+          </a>
+        </div>
+      </section>
 
       {/* Real-time browser status list */}
       <AppointmentTracker 

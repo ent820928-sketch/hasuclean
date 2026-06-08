@@ -40,10 +40,13 @@ export default function Hero({ onEstimateClick }: HeroProps) {
             <a 
               id="hero-call-primary"
               href="tel:010-9540-9545" 
-              className="active-touch-scale bg-sky-500 hover:bg-sky-600 text-white text-lg sm:text-xl px-6 sm:px-8 py-4 rounded-3xl font-black shadow-[0_5px_0_#0284c7] hover:shadow-[0_4px_0_#0284c7] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-3"
+              className="active-touch-scale bg-sky-500 hover:bg-sky-600 text-white text-xl sm:text-2xl px-6 sm:px-8 py-4 rounded-3xl font-black shadow-[0_5px_0_#0284c7] hover:shadow-[0_4px_0_#0284c7] active:translate-y-1 active:shadow-none transition-all flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3"
             >
-              <Phone className="h-6 w-6 animate-bounce" fill="currentColor" />
-              지금 바로 빠른 전화 연결!
+              <div className="flex items-center gap-2">
+                <Phone className="h-6 w-6 animate-bounce text-amber-300" fill="currentColor" />
+                <span>24시 긴급 전화:</span>
+              </div>
+              <span className="text-amber-300 font-mono text-2xl sm:text-3xl tracking-wider">010-9540-9545</span>
             </a>
             <button 
               id="hero-scroll-estimate"

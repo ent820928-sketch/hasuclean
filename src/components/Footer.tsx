@@ -27,19 +27,28 @@ export default function Footer({ onEstimateClick }: FooterProps) {
           <div className="lg:col-span-2">
             <button 
               onClick={scrollToTop}
-              className="flex items-center gap-2 mb-4 focus:outline-none text-left cursor-pointer"
+              className="flex items-center gap-2 mb-4 focus:outline-none text-left cursor-pointer shrink-0"
             >
-              <div className="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-2xl shadow-md">
+              <div className="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-2xl shadow-md shrink-0">
                 💧
               </div>
-              <h4 className="text-white text-2xl font-black tracking-tight">하수클린24</h4>
+              <h4 className="text-white text-2xl font-black tracking-tight whitespace-nowrap">하수클린24</h4>
             </button>
             <p className="text-sm text-slate-400 leading-relaxed mb-4 max-w-sm font-semibold">
               하수클린24는 하수구 막힘, 고압 세척, 싱크대 수리 및 변기 교체 등 수많은 배관 난공사를 전문으로 하는 베테랑 배관 케어 연합팀입니다. 속 썩이던 막힘 고민을 투명하고 깔끔하게 날려 드릴 것을 약속합니다.
             </p>
-            <p className="text-lg font-black text-sky-400">
-              📞 긴급 출동 문의: 010-9540-9545
-            </p>
+            <div className="mt-4">
+              <a 
+                href="tel:010-9540-9545" 
+                className="inline-block bg-sky-950/60 p-4 rounded-2xl border-2 border-sky-500/30 hover:border-sky-400 shadow-lg text-left"
+              >
+                <p className="text-xs text-sky-400 font-extrabold mb-1">🚨 24시 연중무휴 긴급 출동직통</p>
+                <p className="text-2xl sm:text-3xl font-black text-amber-400 font-mono tracking-wider flex items-center gap-2">
+                  <Phone className="w-6 h-6 animate-pulse text-amber-400" fill="currentColor" />
+                  010-9540-9545
+                </p>
+              </a>
+            </div>
           </div>
 
           {/* Quick Menu */}
@@ -122,19 +131,19 @@ export default function Footer({ onEstimateClick }: FooterProps) {
       </div>
 
       {/* Floating Bottom Quick Action Tab (Mobile ONLY - persistent) */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md p-3 border-t-4 border-sky-500 flex gap-2 shadow-[0_-5px_15px_rgba(0,0,0,0.1)]">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md p-3 border-t-4 border-amber-400 flex gap-2 shadow-[0_-5px_15px_rgba(0,0,0,0.1)]">
         <button 
           onClick={onEstimateClick}
-          className="active-touch-scale w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-sm py-3.5 px-2 rounded-2xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="active-touch-scale w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs py-3.5 px-1 rounded-2xl flex items-center justify-center gap-1 transition-colors cursor-pointer"
         >
           📝 견적예약
         </button>
         <a 
           href="tel:010-9540-9545" 
-          className="active-touch-scale w-2/3 bg-gradient-to-r from-sky-400 to-sky-500 hover:from-sky-500 hover:to-sky-600 text-white font-black text-base py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 shadow-[0_3px_0_#0284c7] active:translate-y-1 active:shadow-none transition-all"
+          className="active-touch-scale w-2/3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-lg py-3.5 px-3 rounded-2xl flex items-center justify-center gap-1.5 shadow-[0_3px_0_#d97706] active:translate-y-1 active:shadow-none transition-all"
         >
-          <Phone className="h-5 w-5 animate-bounce text-white" fill="currentColor" />
-          010-9540-9545 전화걸기
+          <Phone className="h-5 w-5 animate-bounce text-slate-950 shrink-0" fill="currentColor" />
+          <span className="font-mono font-black tracking-wide">010-9540-9545</span>
         </a>
       </div>
     </footer>

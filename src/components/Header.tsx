@@ -37,11 +37,11 @@ export default function Header({ isAdmin, onAdminClick }: HeaderProps) {
         {/* Logo and Waterdrop Mascot Character */}
         <button 
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-2 group text-left focus:outline-none"
+          className="flex items-center gap-1.5 sm:gap-2 group text-left focus:outline-none shrink-0"
           id="logo-button"
         >
-          <div className="w-12 h-12 bg-sky-400 rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
-            <svg viewBox="0 0 100 100" className="w-9 h-9 fill-white animate-pulse-gentle">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-sky-400 rounded-full flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300 shrink-0">
+            <svg viewBox="0 0 100 100" className="w-8 h-8 sm:w-9 sm:h-9 fill-white animate-pulse-gentle">
               <path d="M50 15 C30 45 20 60 20 75 A30 30 0 0 0 80 75 C80 60 70 45 50 15 Z" />
               <circle cx="42" cy="65" r="4" fill="#1e293b"/>
               <circle cx="58" cy="65" r="4" fill="#1e293b"/>
@@ -52,11 +52,11 @@ export default function Header({ isAdmin, onAdminClick }: HeaderProps) {
               <ellipse cx="64" cy="69" rx="3" ry="1.5" fill="#f43f5e" opacity="0.6"/>
             </svg>
           </div>
-          <div>
-            <h1 className="text-2xl font-black text-sky-500 tracking-tight flex items-baseline gap-1">
-              하수클린<span className="text-amber-500 text-3xl font-extrabold">24</span>
+          <div className="shrink-0">
+            <h1 className="text-xl sm:text-2xl font-black text-sky-500 tracking-tight flex items-baseline gap-1 whitespace-nowrap">
+              하수클린<span className="text-amber-500 text-2xl sm:text-3xl font-black">24</span>
             </h1>
-            <p className="text-[10px] text-sky-400 font-sans tracking-widest -mt-1 font-bold">DRAIN CLEAN SERVICE</p>
+            <p className="text-[9px] sm:text-[10px] text-sky-400 font-sans tracking-widest -mt-1 font-bold whitespace-nowrap">DRAIN CLEAN SERVICE</p>
           </div>
         </button>
 
@@ -105,14 +105,15 @@ export default function Header({ isAdmin, onAdminClick }: HeaderProps) {
         </nav>
 
         {/* Contact Hotline Button */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a 
             id="header-call-btn"
             href="tel:010-9540-9545" 
-            className="bg-amber-400 hover:bg-amber-500 text-slate-900 px-4 sm:px-5 py-2.5 rounded-full font-black text-sm sm:text-base flex items-center gap-2 shadow-[0_4px_0_#d97706] active:translate-y-1 active:shadow-none transition-all duration-150 animate-pulse-gentle"
+            className="bg-amber-400 hover:bg-amber-500 text-slate-950 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-black text-sm sm:text-base md:text-lg lg:text-xl flex items-center gap-1 sm:gap-2 shadow-[0_4px_0_#d97706] active:translate-y-1 active:shadow-none transition-all duration-150 animate-pulse-gentle shrink-0"
           >
-            <Phone className="h-4 w-4 animate-bounce" fill="currentColor" />
-            <span className="hidden sm:inline">24시 배관상담: </span>010-9540-9545
+            <Phone className="h-4.5 w-4.5 sm:h-5 sm:w-5 animate-bounce text-slate-950 shrink-0" fill="currentColor" />
+            <span className="hidden leading-none sm:inline text-slate-900 font-extrabold text-xs sm:text-sm mr-0.5">24시 상담받기:</span>
+            <span className="font-extrabold text-slate-950 font-mono tracking-wider leading-none text-sm sm:text-base md:text-lg lg:text-xl">010-9540-9545</span>
           </a>
 
           {/* Mobile Menu Icon */}
